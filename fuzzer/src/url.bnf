@@ -1,0 +1,159 @@
+<url> ::= <httpurl> | <ftpurl> | <newsurl> |
+          <nntpurl> | <telneturl> | <gopherurl> |
+          <waisurl> | <mailtourl> | <fileurl> |
+          <prosperourl> | <otherurl>
+
+<genericurl> ::= <scheme> ":" <schemepart>
+
+<otherurl> ::= <genericurl>
+
+<scheme> ::= <lowalpha> <scheme_chars>
+<scheme_chars> ::= <scheme_char> <scheme_chars> | ""
+<scheme_char> ::= <lowalpha> | <digit> | "+" | "-" | "."
+
+<schemepart> ::= <xchar_seq> | <ip_schemepart>
+<xchar_seq> ::= <xchar> <xchar_seq> | ""
+
+<ip_schemepart> ::= "//" <login> <optional_urlpath>
+<optional_urlpath> ::= "/" <urlpath> | ""
+
+<login> ::= <optional_user> <hostport>
+<optional_user> ::= <user> <optional_password> "@" | ""
+<optional_password> ::= ":" <password> | ""
+
+<hostport> ::= <host> <optional_port>
+<optional_port> ::= ":" <port> | ""
+
+<host> ::= <hostname> | <hostnumber>
+<hostname> ::= <domainlabel_seq> <toplabel>
+<domainlabel_seq> ::= <domainlabel> "." <domainlabel_seq> | ""
+<domainlabel> ::= <alphadigit> | <alphadigit> <domainlabel_chars> <alphadigit>
+<domainlabel_chars> ::= <alphadigit_or_dash> <domainlabel_chars> | ""
+<alphadigit_or_dash> ::= <alphadigit> | "-"
+
+<toplabel> ::= <alpha> | <alpha> <toplabel_chars> <alphadigit>
+<toplabel_chars> ::= <alphadigit_or_dash> <toplabel_chars> | ""
+
+<alphadigit> ::= <alpha> | <digit>
+<hostnumber> ::= <digits> "." <digits> "." <digits> "." <digits>
+<port> ::= <digits>
+<user> ::= <uchar_seq>
+<password> ::= <uchar_seq>
+<uchar_seq> ::= <uchar> <uchar_seq> | ""
+
+<urlpath> ::= <xchar_seq>
+
+<ftpurl> ::= "ftp://" <login> <optional_fpath>
+<optional_fpath> ::= "/" <fpath> <optional_ftptype> | ""
+<optional_ftptype> ::= ";type=" <ftptype> | ""
+
+<fpath> ::= <fsegment> <fpath_tail>
+<fpath_tail> ::= "/" <fsegment> <fpath_tail> | ""
+<fsegment> ::= <fsegment_char_seq>
+<fsegment_char_seq> ::= <fsegment_char> <fsegment_char_seq> | ""
+<fsegment_char> ::= <uchar> | "?" | ":" | "@" | "&" | "="
+
+<ftptype> ::= "A" | "I" | "D" | "a" | "i" | "d"
+
+<fileurl> ::= "file://" <file_host>
+<file_host> ::= <host> "/" <fpath> | "localhost" "/" <fpath>
+
+<httpurl> ::= "http://" <hostport> <optional_hpath>
+<optional_hpath> ::= "/" <hpath> <optional_search> | ""
+<optional_search> ::= "?" <search> | ""
+
+<hpath> ::= <hsegment> <hpath_tail>
+<hpath_tail> ::= "/" <hsegment> <hpath_tail> | ""
+<hsegment> ::= <hsegment_char_seq>
+<hsegment_char_seq> ::= <hsegment_char> <hsegment_char_seq> | ""
+<hsegment_char> ::= <uchar> | ";" | ":" | "@" | "&" | "="
+
+<search> ::= <search_char_seq>
+<search_char_seq> ::= <search_char> <search_char_seq> | ""
+<search_char> ::= <uchar> | ";" | ":" | "@" | "&" | "="
+
+<gopherurl> ::= "gopher://" <hostport> <optional_gopherpath>
+<optional_gopherpath> ::= "/" <optional_gtype> | ""
+<optional_gtype> ::= <gtype> <optional_selector> | ""
+<optional_selector> ::= <selector> <optional_search_gopher> | ""
+<optional_search_gopher> ::= "%09" <search> <optional_gopher_string> | ""
+<optional_gopher_string> ::= "%09" <gopher_string> | ""
+
+<gtype> ::= <xchar>
+<selector> ::= <xchar_seq>
+<gopher_string> ::= <xchar_seq>
+
+<mailtourl> ::= "mailto:" <encoded822addr>
+<encoded822addr> ::= <xchar_seq>
+
+<newsurl> ::= "news:" <grouppart>
+<grouppart> ::= "*" | <group> | <article>
+<group> ::= <alpha> <group_chars>
+<group_chars> ::= <group_char> <group_chars> | ""
+<group_char> ::= <alpha> | <digit> | "-" | "." | "+" | "_"
+<article> ::= <uchar_seq> "@" <host>
+
+<nntpurl> ::= "nntp://" <hostport> "/" <group> <optional_digits>
+<optional_digits> ::= "/" <digits> | ""
+
+<telneturl> ::= "telnet://" <login> <optional_slash>
+<optional_slash> ::= "/" | ""
+
+<waisurl> ::= <waisdatabase> | <waisindex> | <waisdoc>
+<waisdatabase> ::= "wais://" <hostport> "/" <database>
+<waisindex> ::= "wais://" <hostport> "/" <database> "?" <search>
+<waisdoc> ::= "wais://" <hostport> "/" <database> "/" <wtype> "/" <wpath>
+
+<database> ::= <uchar_seq>
+<wtype> ::= <uchar_seq>
+<wpath> ::= <uchar_seq>
+
+<prosperourl> ::= "prospero://" <hostport> "/" <ppath> <fieldspec_seq>
+<ppath> ::= <psegment> <ppath_tail>
+<ppath_tail> ::= "/" <psegment> <ppath_tail> | ""
+<psegment> ::= <psegment> <psegment_char> | <psegment_char>
+<psegment_char> ::= <uchar> | "?" | ":" | "@" | "&" | "="
+<fieldspec_seq> ::= <fieldspec> <fieldspec_seq> | ""
+<fieldspec> ::= ";" <fieldname> "=" <fieldvalue>
+<fieldname> ::= <fieldname_char_seq>
+<fieldname_char_seq> ::= <fieldname_char> <fieldname_char_seq> | ""
+<fieldname_char> ::= <uchar> | "?" | ":" | "@" | "&"
+<fieldvalue> ::= <fieldvalue_char_seq>
+<fieldvalue_char_seq> ::= <fieldvalue_char> <fieldvalue_char_seq> | ""
+<fieldvalue_char> ::= <uchar> | "?" | ":" | "@" | "&"
+
+<lowalpha> ::= "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" |
+               "i" | "j" | "k" | "l" | "m" | "n" | "o" | "p" |
+               "q" | "r" | "s" | "t" | "u" | "v" | "w" | "x" |
+               "y" | "z"
+
+<hialpha> ::= "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" |
+               "J" | "K" | "L" | "M" | "N" | "O" | "P" | "Q" | "R" |
+               "S" | "T" | "U" | "V" | "W" | "X" | "Y" | "Z"
+
+<alpha> ::= <lowalpha> | <hialpha>
+
+<digit> ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
+
+<safe> ::= "$" | "-" | "_" | "." | "+"
+
+<extra> ::= "!" | "*" | "'" | "(" | ")" | ","
+
+<national> ::= "{" | "}" | "|" | "\\" | "^" | "~" | "[" | "]" | "`"
+
+<punctuation> ::= "<" | ">" | "#" | "%" | '"'
+
+<reserved> ::= ";" | "/" | "?" | ":" | "@" | "&" | "="
+
+<hex> ::= <digit> | "A" | "B" | "C" | "D" | "E" | "F" |
+          "a" | "b" | "c" | "d" | "e" | "f"
+
+<escape> ::= "%" <hex> <hex>
+
+<unreserved> ::= <alpha> | <digit> | <safe> | <extra>
+
+<uchar> ::= <unreserved> | <escape>
+<xchar> ::= <unreserved> | <reserved> | <escape>
+
+<digits> ::= <digit> <digits_tail>
+<digits_tail> ::= <digit> <digits_tail> | ""

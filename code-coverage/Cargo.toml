@@ -1,0 +1,17 @@
+[package]
+name = "code-coverage"
+version = "0.1.0"
+edition = "2021"
+authors = ["Dennis Pražák <prazaden@fit.cvut.cz>"]
+description = "Code coverage report from C files"
+
+[dependencies]
+clap = { version = "4.5.20", features = ["derive"] }
+color-eyre = "0.6.3"
+env_logger = "0.11.5"
+globmatch = "0.3.0"
+log = "0.4.22"
+streaming-iterator = "0.1.9"
+temp-dir = "0.1.14"
+tree-sitter = "0.24.3"
+tree-sitter-c = "0.23.1"
